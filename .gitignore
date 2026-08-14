@@ -1,0 +1,6 @@
+# 대용량은 Release 로만 배포 (git 히스토리 비대화 방지)
+assets/
+assets.zip
+manifest.full.json
+.DS_Store
+**/.DS_Store
