@@ -10,10 +10,18 @@ if [[ -z "$TAG" ]]; then
   exit 1
 fi
 
-SRC_DEFAULT="$(cd ../digimon_damagozzi/desktop-monster/assets 2>/dev/null && pwd || true)"
+SRC_DEFAULT="$(pwd)/assets"
 SRC="${DESKTOP_MONSTER_ASSETS_SRC:-$SRC_DEFAULT}"
-if [[ -z "$SRC" || ! -d "$SRC" ]]; then
-  echo "소스 assets 폴더를 찾을 수 없어. DESKTOP_MONSTER_ASSETS_SRC 를 지정해줘."
+if [[ ! -d "$SRC/digimon" ]]; then
+  # 코드 레포 쪽 레거시 경로 폴백
+  LEGACY="$(cd ../digimon_damagozzi/desktop-monster/assets 2>/dev/null && pwd || true)"
+  if [[ -n "$LEGACY" && -d "$LEGACY/digimon" ]]; then
+    SRC="$LEGACY"
+  fi
+fi
+if [[ ! -d "$SRC/digimon" ]]; then
+  echo "에셋 소스에 digimon/ 이 없어: $SRC"
+  echo "DESKTOP_MONSTER_ASSETS_SRC 를 지정하거나 이 레포 assets/ 를 채워줘."
   exit 1
 fi
 
